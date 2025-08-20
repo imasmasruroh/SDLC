@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mindmap Interaktif – SDLC (System Development Life Cycle)</title>
+  <style>
+    :root{
+      --bg:#0f172a;         /* slate-900 */
+      --card:#111827;       /* gray-900 */
+      --muted:#94a3b8;      /* slate-400 */
+      --text:#e5e7eb;       /* gray-200 */
+      --accent:#22d3ee;     /* cyan-400 */
+      --accent-2:#7c3aed;   /* violet-600 */
+      --ring:#334155;       /* slate-700 */
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(60rem 60rem at 10% -10%,#1e293b,transparent),var(--bg);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";color:var(--text);}
+    header{padding:24px 20px 8px;}
+    h1{margin:0 0 6px;font-size:clamp(1.35rem,2.5vw,1.9rem);letter-spacing:.2px}
+    .subtitle{color:var(--muted);font-size:.95rem}
+
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--ring);border-bottom:1px solid var(--ring);background:linear-gradient(0deg,#0b1220,transparent)}
+    .input{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:#0b1220;border:1px solid var(--ring);border-radius:12px;padding:10px 12px}
+    .input input{all:unset;color:var(--text);flex:1}
+    .btn{appearance:none;border:1px solid var(--ring);background:#0b1220;padding:10px 12px;border-radius:12px;color:var(--text);cursor:pointer}
+    .btn:hover{border-color:var(--accent);box-shadow:0 0 0 2px #0b1220,0 0 0 4px rgba(34,211,238,.25)}
+
+    .container{max-width:1100px;margin:24px auto;padding:0 20px;}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+    details{background:linear-gradient(180deg,#0b1220,#0a1020);border:1px solid var(--ring);border-radius:14px;padding:10px 12px;transition:border-color .2s}
+    details[open]{border-color:var(--accent)}
+    summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600}
+    summary::-webkit-details-marker{display:none}
+    .badge{font-size:.75rem;color:#081018;background:linear-gradient(90deg,var(--accent),#22d3ee);padding:4px 8px;border-radius:999px}
+    .sub{color:var(--muted);font-size:.9rem;margin-top:6px}
+    ul{margin:10px 0 0 1.2rem}
+    li{margin:.35rem 0}
+
+    mark{background:rgba(34,211,238,.2);outline:1px solid rgba(34,211,238,.35);padding:.05em .2em;border-radius:4px}
+
+    footer{opacity:.8;color:var(--muted);text-align:center;padding:24px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mindmap Interaktif – SDLC (System Development Life Cycle)</h1>
+    <div class="subtitle">Klik setiap tahap untuk melihat rincian. Gunakan kolom cari untuk menyaring poin tertentu.</div>
+  </header>
+
+  <div class="toolbar">
+    <label class="input" title="Ketik untuk mencari tahap atau rincian">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.3-4.3" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="#94a3b8" stroke-width="2"/></svg>
+      <input id="search" placeholder="Cari: contoh 'database', 'UAT', 'desain UI'…" />
+    </label>
+    <button class="btn" id="expandAll">Buka semua</button>
+    <button class="btn" id="collapseAll">Tutup semua</button>
+    <button class="btn" id="print">Cetak/Export PDF</button>
+  </div>
+
+  <main class="container">
+    <section class="grid" id="tree">
+      <!-- Planning -->
+      <details open>
+        <summary>🧭 Planning <span class="badge">Tahap 1</span></summary>
+        <p class="sub">Menetapkan arah proyek dan kelayakan awal.</p>
+        <ul>
+          <li>Identifikasi masalah & peluang</li>
+          <li>Tujuan sistem & ruang lingkup</li>
+          <li>Studi kelayakan: biaya, waktu, SDM, risiko</li>
+          <li>Rencana proyek & jadwal awal</li>
+        </ul>
+      </details>
+
+      <!-- Analysis -->
+      <details>
+        <summary>🔎 Analysis <span class="badge">Tahap 2</span></summary>
+        <p class="sub">Menggali kebutuhan pengguna dan proses bisnis.</p>
+        <ul>
+          <li>Elisitasi kebutuhan pengguna (wawancara, observasi, kuesioner)</li>
+          <li>Analisis proses & alur kerja saat ini</li>
+          <li>Spesifikasi kebutuhan (fungsional & nonfungsional)</li>
+          <li>Dokumentasi persetujuan kebutuhan</li>
+        </ul>
+      </details>
+
+      <!-- Design -->
+      <details>
+        <summary>🎨 Design <span class="badge">Tahap 3</span></summary>
+        <p class="sub">Menerjemahkan kebutuhan menjadi rancangan teknis.</p>
+        <ul>
+          <li>Desain arsitektur sistem & modul</li>
+          <li>Desain database (entitas, relasi, skema)</li>
+          <li>Desain UI/UX (wireframe, prototipe)</li>
+          <li>Rencana teknologi & standar pengkodean</li>
+        </ul>
+      </details>
+
+      <!-- Implementation -->
+      <details>
+        <summary>💻 Implementation (Coding) <span class="badge">Tahap 4</span></summary>
+        <p class="sub">Mewujudkan desain ke dalam kode yang berjalan.</p>
+        <ul>
+          <li>Coding per modul & integrasi antarmuka</li>
+          <li>Penerapan manajemen versi (Git)</li>
+          <li>Review kode & dokumentasi teknis</li>
+          <li>Build & integrasi layanan (API, DB)</li>
+        </ul>
+      </details>
+
+      <!-- Testing -->
+      <details>
+        <summary>🧪 Testing <span class="badge">Tahap 5</span></summary>
+        <p class="sub">Memastikan kualitas & fungsionalitas sesuai kebutuhan.</p>
+        <ul>
+          <li>Unit test & integration test</li>
+          <li>System test & performance test</li>
+          <li>User Acceptance Test (UAT)</li>
+          <li>Perbaikan bug & regresi</li>
+        </ul>
+      </details>
+
+      <!-- Deployment -->
+      <details>
+        <summary>🚀 Deployment <span class="badge">Tahap 6</span></summary>
+        <p class="sub">Merilis sistem ke lingkungan produksi.</p>
+        <ul>
+          <li>Konfigurasi server/hosting & CI/CD</li>
+          <li>Migrasi data & seed awal</li>
+          <li>Pelatihan pengguna & SOP operasional</li>
+          <li>Rencana rollback & monitoring awal</li>
+        </ul>
+      </details>
+
+      <!-- Maintenance -->
+      <details>
+        <summary>🔧 Maintenance <span class="badge">Tahap 7</span></summary>
+        <p class="sub">Menjaga keberlanjutan, stabilitas, dan peningkatan fitur.</p>
+        <ul>
+          <li>Perbaikan bug berkelanjutan</li>
+          <li>Pembaruan keamanan & versi dependensi</li>
+          <li>Penambahan fitur & optimasi</li>
+          <li>Dukungan teknis & SLA</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 – SDLC Mindmap Interaktif. Dibuat untuk pembelajaran kelas X SMK.
+  </footer>
+
+  <script>
+    const search = document.getElementById('search');
+    const details = Array.from(document.querySelectorAll('details'));
+
+    // Expand/collapse all
+    document.getElementById('expandAll').onclick = () => details.forEach(d => d.open = true);
+    document.getElementById('collapseAll').onclick = () => details.forEach(d => d.open = false);
+    document.getElementById('print').onclick = () => window.print();
+
+    // Simple search with highlight
+    const clearMarks = (root) => {
+      root.querySelectorAll('mark').forEach(m => {
+        const text = document.createTextNode(m.textContent);
+        m.replaceWith(text);
+      });
+    };
+
+    const highlight = (node, term) => {
+      const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null);
+      const toReplace = [];
+      while (walk.nextNode()) {
+        const t = walk.currentNode;
+        if(t.parentElement && ['SCRIPT','STYLE'].includes(t.parentElement.tagName)) continue;
+        const idx = t.nodeValue.toLowerCase().indexOf(term.toLowerCase());
+        if (term && idx !== -1) toReplace.push([t, idx, term.length]);
+      }
+      toReplace.forEach(([textNode, idx, len]) => {
+        const span = document.createElement('span');
+        const before = document.createTextNode(textNode.nodeValue.slice(0, idx));
+        const mark = document.createElement('mark');
+        mark.textContent = textNode.nodeValue.slice(idx, idx+len);
+        const after = document.createTextNode(textNode.nodeValue.slice(idx+len));
+        span.append(before, mark, after);
+        textNode.replaceWith(span);
+      });
+    };
+
+    search.addEventListener('input', (e) => {
+      const term = e.target.value.trim();
+      // Reset
+      details.forEach(d => { clearMarks(d); d.style.display = '' });
+      if (!term) return;
+      // Filter & open matches
+      details.forEach(d => {
+        const text = d.innerText.toLowerCase();
+        if (text.includes(term.toLowerCase())) {
+          d.open = true; // reveal
+          highlight(d, term);
+        } else {
+          d.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
